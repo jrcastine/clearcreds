@@ -6,6 +6,8 @@
     Run as the logged-in user, NOT as administrator.
 .NOTES
     https://github.com/jrcastine/clearcreds
+.DISCLOSURE
+    This was built with AI; Opencode Big Pickle
 #>
 
 [CmdletBinding()]
