@@ -1,24 +1,22 @@
 # ClearCreds
-DOS / CMD batch file to remove all cached credentials from a Windows 7, 8, 10 and/or 11 machine as well as Windows Sever up to 2025 and Azure Local 2311.2 and later.
+DOS / CMD batch file to remove all cached credentials from a Windows 7, 8, 10 and/or 11 machine as well as Windows Server up to 2025 and Azure Local 2311.2 and later.
 
-Saved a password in a Windows dialog box and it's not showing up in Credential Manager?  Have issues with Outlook not allowing authentication and your account locking out?  This may be due to a saved credential in Windows.  The CMDKEY tool allows you to see all the active credentials for your Windows system.
+Saved a password in a Windows dialog box and it's not showing up in Credential Manager? 
 
-This batch file will delete all the saved credentials for the logged in user.  Using the cmdkey tool (https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/cmdkey), we create a list of all the credentials, then create a second list of the credential tokens and delete them out.
+Have issues with Outlook not allowing authentication and your account locking out? 
 
-You simply run this script from the logged in user's desktop. DO NOT run as administrator, this needs to run as the locally logged in user. Local admin rights are not required  for this script to clean up credentials.
+This may be due to a saved credential in Windows. The CMDKEY tool allows you to see all the active credentials for your Windows system.
 
-If you are a local machine admin or AD domain admin, this can be run to clear out your credentials from a server or workstation so as to not leave a credentialed session behind that could be exploited.
+## Run as the logged-in user
+
+Both `ClearCreds.bat` and `ClearCreds.ps1` delete every cached credential for the logged-in user using `cmdkey.exe` (`https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmdkey`). Local admin rights are not required; a local machine or AD domain admin can run it to clear their own credentials from a server or workstation before leaving a credentialed session behind.
+
+Run `ClearCreds.bat` from the logged-in user's desktop. Done when `cmdkey /list` reports no stored credentials.
 
 ## PowerShell version
 
-A PowerShell port is also available as `ClearCreds.ps1`. It performs the same
-steps as the batch file but works in memory (no temp files) and correctly
-handles credential targets that contain spaces.
-
-Run it from a PowerShell prompt as the logged-in user (not as administrator):
+`ClearCreds.ps1` performs the same steps in memory (no temp files), whereas `ClearCreds.bat` writes capture files to `%TEMP%`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\ClearCreds.ps1
 ```
-
-Local admin rights are not required.
